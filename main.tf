@@ -132,3 +132,18 @@ resource "aws_db_instance" "mysql" {
   publicly_accessible    = false
   skip_final_snapshot    = true
 }
+
+output "ec2_public_ip" {
+  description = "Public IP address of the EC2 instance"
+  value       = aws_instance.assignment_ec2.public_ip
+}
+
+output "s3_bucket_name" {
+  description = "Name of the S3 bucket"
+  value       = aws_s3_bucket.assignment_bucket.bucket
+}
+
+output "mysql_endpoint" {
+  description = "MySQL RDS endpoint"
+  value       = aws_db_instance.mysql.endpoint
+}
